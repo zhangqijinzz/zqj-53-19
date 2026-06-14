@@ -1,9 +1,9 @@
 import React, { useMemo } from 'react';
 import { usePaletteStore } from '@/store/usePaletteStore';
 import { hexToRgb } from '@/utils/colorUtils';
-import { simulateRgb } from '@/utils/colorBlindEngine';
+import { simulateRgb, VisionType } from '@/utils/colorBlindEngine';
 
-const css = (hex: string, vision: any, alpha = 1) => {
+const css = (hex: string, vision: VisionType, alpha = 1) => {
   const rgb = simulateRgb(hexToRgb(hex), vision);
   return `rgba(${Math.round(rgb.r)}, ${Math.round(rgb.g)}, ${Math.round(rgb.b)}, ${alpha})`;
 };

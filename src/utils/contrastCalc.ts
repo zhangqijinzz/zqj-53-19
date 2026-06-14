@@ -91,13 +91,11 @@ export const evaluatePalette = (
     secondaryOnBg.ratio      * 0.10 +
     primarySecondary.ratio   * 0.10;
 
-  const maxRatio = 21;
   const score = Math.min(100, (weighted / 9) * 100);
 
   return {
     textOnBg, primaryOnBg, secondaryOnBg,
     textOnPrimary, textOnSecondary, primarySecondary,
     overallScore: Math.round(score * 10) / 10,
-    _maxRatio: maxRatio as any,
-  } as PaletteContrastReport;
+  };
 };

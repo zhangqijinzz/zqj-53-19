@@ -3,7 +3,6 @@ import { Wand2, ArrowRight, ThumbsUp } from 'lucide-react';
 import { usePaletteStore, ColorRole, ROLE_LABEL } from '@/store/usePaletteStore';
 import { generateSuggestions, Suggestion } from '@/utils/suggestEngine';
 import { formatRatio, wcagPass, getOverallLevel, levelColor } from '@/utils/contrastCalc';
-import { ROLE_ORDER } from '@/store/usePaletteStore';
 
 interface Props {
   role: ColorRole;

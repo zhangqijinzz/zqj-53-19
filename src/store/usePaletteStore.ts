@@ -41,7 +41,9 @@ const loadFromStorage = (): Record<ColorRole, string> => {
 const persist = (colors: Record<ColorRole, string>) => {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ colors }));
-  } catch {}
+  } catch {
+    // 静默失败：localStorage 不可用时不影响使用
+  }
 };
 
 interface PaletteState {

@@ -7,7 +7,7 @@ import VisionTabs from '@/components/VisionTabs';
 import PreviewCanvas from '@/components/PreviewCanvas';
 import ContrastScore from '@/components/ContrastScore';
 import SuggestionList from '@/components/SuggestionList';
-import { usePaletteStore, ROLE_ORDER, ROLE_LABEL } from '@/store/usePaletteStore';
+import { usePaletteStore, ROLE_ORDER } from '@/store/usePaletteStore';
 
 const Home: React.FC = () => {
   const { colors, reset, randomize } = usePaletteStore();

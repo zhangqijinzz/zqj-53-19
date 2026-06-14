@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Pipette, Check, AlertTriangle } from 'lucide-react';
 import { ColorRole, ROLE_LABEL, usePaletteStore } from '@/store/usePaletteStore';
-import { isValidHex, normalizeHex, rgbToHsl, hexToRgb } from '@/utils/colorUtils';
+import { isValidHex, rgbToHsl, hexToRgb } from '@/utils/colorUtils';
 
 interface Props {
   role: ColorRole;

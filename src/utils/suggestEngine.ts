@@ -1,4 +1,4 @@
-import { hexToRgb, rgbToHex, rgbToHsl, hslToRgb, adjustLightness, adjustSaturation, adjustHue, colorDistanceCIE76 } from './colorUtils';
+import { hexToRgb, rgbToHex, rgbToHsl, hslToRgb, adjustLightness, adjustSaturation, colorDistanceCIE76 } from './colorUtils';
 import { wcagPass, WcagResult, contrastRatio } from './contrastCalc';
 
 export interface Suggestion {

@@ -1,0 +1,43 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+echo "🔍 正在运行提交前检查..."
+echo ""
+
+echo "📋 Step 1/2: 运行代码规范检查 (ESLint)..."
+npm run lint
+LINT_EXIT=$?
+
+if [ $LINT_EXIT -ne 0 ]; then
+  echo ""
+  echo "❌==============================================="
+  echo "❌  代码规范检查未通过！"
+  echo "❌  请修复上方的 ESLint 错误后再次提交。"
+  echo "❌  提示：可运行 'npm run lint' 查看详细错误。"
+  echo "❌==============================================="
+  echo ""
+  exit 1
+fi
+
+echo "✅ 代码规范检查通过"
+echo ""
+
+echo "🔷 Step 2/2: 运行类型检查 (TypeScript)..."
+npm run check
+CHECK_EXIT=$?
+
+if [ $CHECK_EXIT -ne 0 ]; then
+  echo ""
+  echo "❌==============================================="
+  echo "❌  类型检查未通过！"
+  echo "❌  请修复上方的 TypeScript 类型错误后再次提交。"
+  echo "❌  提示：可运行 'npm run check' 查看详细错误。"
+  echo "❌==============================================="
+  echo ""
+  exit 1
+fi
+
+echo "✅ 类型检查通过"
+echo ""
+echo "🎉 所有检查通过，提交成功！"
+echo ""
